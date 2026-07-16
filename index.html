@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calcula cuánto tiempo necesitas para alcanzar tu meta de ahorro."
+    />
+    <link rel="icon" type="image/png" href="/logo-calculate.png" sizes="16x16" />
+    <title>Calculadora de metas de ahorro</title>
+  </head>
+  <body>
+    <main class="page">
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="card-heading">
+          <span class="eyebrow">Planifica tu futuro</span>
+          <h1 id="calculator-title">Meta de ahorro</h1>
+          <p>Descubre cuánto tiempo necesitas para alcanzar tu objetivo.</p>
+        </div>
+
+        <form id="savings-form" novalidate>
+          <div class="field">
+            <label for="goal">Meta total</label>
+            <div class="input-wrapper">
+              <span aria-hidden="true">$</span>
+              <input
+                id="goal"
+                name="goal"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="50,000"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthly-saving">Ahorro mensual</label>
+            <div class="input-wrapper">
+              <span aria-hidden="true">$</span>
+              <input
+                id="monthly-saving"
+                name="monthlySaving"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="2,000"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="annual-rate">Tasa de interés anual (%)</label>
+            <div class="input-wrapper input-wrapper--suffix">
+              <input
+                id="annual-rate"
+                name="annualRate"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="5"
+                required
+              />
+              <span aria-hidden="true">%</span>
+            </div>
+          </div>
+
+          <button type="submit">Calcular</button>
+        </form>
+
+        <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
